@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сводный дашборд EMD.EDUCATION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0a09; /* zinc-950 */
+            color: #d1d5db; /* text-gray-300 */
+            overflow-x: hidden;
+        }
+
+        .aurora-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.2;
+            overflow: hidden;
+        }
+
+        .aurora-background::before,
+        .aurora-background::after {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            filter: blur(150px);
+            animation: pulse 20s infinite alternate;
+        }
+
+        .aurora-background::before {
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.7), transparent 60%);
+            top: -20%;
+            left: -20%;
+        }
+
+        .aurora-background::after {
+            background: radial-gradient(circle, rgba(107, 33, 168, 0.6), transparent 60%);
+            bottom: -20%;
+            right: -20%;
+            animation-delay: 5s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .card {
+            background-color: rgba(31, 41, 55, 0.5); /* bg-gray-800 with alpha */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem; /* rounded-2xl */
+            padding: 1.5rem; /* p-6 */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+             border-color: rgba(255, 255, 255, 0.2);
+             transform: translateY(-5px);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        .status-green { background-color: #34d399; box-shadow: 0 0 8px #34d399; }
+        .status-yellow { background-color: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+        .status-blue { background-color: #60a5fa; box-shadow: 0 0 8px #60a5fa; }
+        
+        .calc-table td {
+            padding: 0.75rem 0;
+            vertical-align: top;
+        }
+        .calc-table tr:not(:last-child) td {
+            border-bottom: 1px solid #374151;
+        }
+        .calc-table tr:last-child td {
+            padding-top: 1rem;
+        }
+        .calc-table .sub-item {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            padding-left: 1rem;
+        }
+        .competitor-link {
+            transition: color 0.2s ease-in-out;
+        }
+        .competitor-link:hover {
+            color: #93c5fd; /* text-blue-300 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="aurora-background"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Заголовок -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl font-extrabold text-white tracking-tight">Сводный дашборд</h1>
+            <p class="mt-3 text-2xl text-blue-400 font-semibold">EMD.EDUCATION</p>
+            <p class="mt-2 text-sm text-gray-500">Состояние на 7 августа 2025 г.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Левая колонка -->
+            <div class="space-y-8">
+                <!-- Затраты -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-red-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        <h2 class="text-2xl font-bold text-white">Ежемесячные операционные затраты</h2>
+                    </div>
+                    <table class="w-full text-left calc-table">
+                       <tbody>
+                           <tr>
+                               <td>
+                                   <p>Работа команды</p>
+                                   <p class="sub-item mt-2">Роман (Овнер, Лектор): 137 500 ₽<br><span class="text-gray-500">Подготовка, лекция, разработка, переговоры</span></p>
+                                   <p class="sub-item mt-2">Иван (Продюсер): 60 000 ₽<br><span class="text-gray-500">Организация, модерация, переговоры, КП</span></p>
+                                   <p class="sub-item mt-2">Александр (Партнер): 27 500 ₽<br><span class="text-gray-500">Бизнес-аналитика, планирование</span></p>
+                                   <p class="sub-item mt-2">Александр (Дизайнер): 40 000 ₽<br><span class="text-gray-500">Дизайн презентации</span></p>
+                               </td>
+                               <td class="text-right font-semibold text-white align-top pt-2">265 000 ₽</td>
+                           </tr>
+                           <tr>
+                               <td>Прямые расходы (аренда, сервисы)</td>
+                               <td class="text-right font-semibold text-white">10 000 ₽</td>
+                           </tr>
+                           <tr class="text-xl">
+                               <td class="font-bold">Итого затрат в месяц:</td>
+                               <td class="text-right font-bold text-red-400">275 000 ₽</td>
+                           </tr>
+                       </tbody>
+                    </table>
+                    <p class="mt-4 text-xs text-gray-500">Расчет основан на данных по первому маркетинговому мероприятию и экстраполирован на месяц. Эти затраты необходимо покрывать за счет прибыли от проектов.</p>
+                </div>
+
+                <!-- Результаты -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-green-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        <h2 class="text-2xl font-bold text-white">Результаты первых активностей</h2>
+                    </div>
+                     <div class="flex items-center">
+                        <div class="flex-1 text-center">
+                            <p class="text-gray-400">Проведена 1 лекция</p>
+                            <p class="text-4xl font-extrabold text-white">32</p>
+                            <p class="text-sm text-gray-500">участника</p>
+                        </div>
+                        <div class="text-4xl mx-2 text-gray-600">→</div>
+                        <div class="flex-1 text-center">
+                            <p class="text-gray-400">Получено</p>
+                            <p class="text-4xl font-extrabold text-green-400">3</p>
+                             <p class="text-sm text-gray-500">заявки</p>
+                        </div>
+                        <div class="text-4xl mx-2 text-gray-600">→</div>
+                        <div class="flex-1 text-center">
+                            <p class="text-gray-400">Находятся</p>
+                            <p class="text-4xl font-extrabold text-yellow-400">3</p>
+                            <p class="text-sm text-gray-500">в переговорах</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 text-center bg-gray-900/50 p-3 rounded-lg">
+                        <p class="text-lg font-medium text-white">Конверсия в заявку: <span class="text-blue-400 font-bold">9.4%</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="space-y-8">
+                 <!-- Проекты в работе -->
+                <div class="card">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                        <h2 class="text-2xl font-bold text-white">Проекты в рассмотрении</h2>
+                    </div>
+                    <div class="space-y-6">
+                        <!-- Проект 1 -->
+                        <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-yellow-500/50 transition-colors duration-300">
+                            <div class="flex items-center mb-2">
+                                <span class="status-dot status-yellow"></span>
+                                <h3 class="text-lg font-semibold text-white">Обучение продюсеров киностудии</h3>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-3">Статус: Подготовка КП. <br>Модель: EMD как исполнитель.</p>
+                            <table class="w-full text-left text-sm calc-table">
+                               <tbody>
+                                   <tr><td>Планируемая выручка</td><td class="text-right text-green-400">+ 1 500 000 ₽</td></tr>
+                                   <tr>
+                                       <td>
+                                           <p>Планируемая себестоимость</p>
+                                           <p class="sub-item mt-2">Подготовка и проведение курса</p>
+                                           <p class="sub-item">Подписки для практических занятий</p>
+                                       </td>
+                                       <td class="text-right text-red-400 align-top pt-2">
+                                           <p>- 1 100 000 ₽</p>
+                                           <p class="sub-item mt-2">- 850 000 ₽</p>
+                                           <p class="sub-item">- 250 000 ₽</p>
+                                       </td>
+                                   </tr>
+                                   <tr>
+                                       <td>
+                                           <p>Организационные затраты (команда)</p>
+                                           <p class="sub-item mt-2">Оплата (Роман, Овнер)</p>
+                                           <p class="sub-item">Оплата (Иван, Продюсер)</p>
+                                           <p class="sub-item">Оплата (Александр, Дизайнер)</p>
+                                       </td>
+                                       <td class="text-right text-red-400 align-top pt-2">
+                                           <p>- 340 000 ₽</p>
+                                           <p class="sub-item mt-2">- 150 000 ₽</p>
+                                           <p class="sub-item">- 150 000 ₽</p>
+                                           <p class="sub-item">- 40 000 ₽</p>
+                                       </td>
+                                   </tr>
+                                   <tr class="font-semibold text-base"><td>Прибыль проекта (до CAC)</td><td class="text-right text-white">60 000 ₽</td></tr>
+                               </tbody>
+                            </table>
+                        </div>
+                        <!-- Проект 2 -->
+                        <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-blue-500/50 transition-colors duration-300">
+                            <div class="flex items-center mb-2">
+                                <span class="status-dot status-blue"></span>
+                                <h3 class="text-lg font-semibold text-white">Продукт для киностудии (2 фильма)</h3>
+                            </div>
+                            <p class="text-sm text-gray-400">Статус: Переговоры.<br>Модель: EMD как агент для партнера.</p>
+                             <p class="mt-3 text-base">Бюджет проекта: <span class="font-bold text-white">~3 000 000 ₽</span></p>
+                             <p class="text-base">Затраты партнера: <span class="font-bold text-yellow-400">Не определены</span></p>
+                        </div>
+                        <!-- Проект 3 -->
+                        <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-blue-500/50 transition-colors duration-300">
+                            <div class="flex items-center mb-2">
+                                <span class="status-dot status-blue"></span>
+                                <h3 class="text-lg font-semibold text-white">Курс с Университетом NLP</h3>
+                            </div>
+                            <p class="text-sm text-gray-400">Статус: Переговоры.<br>Финансовые метрики отсутствуют.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Планы по развитию партнерств -->
+        <div class="mt-12 card">
+            <div class="flex items-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21v-1a6 6 0 00-1.78-4.125" /></svg>
+                <h2 class="text-2xl font-bold text-white">Планы по развитию партнерств</h2>
+            </div>
+            <p class="text-gray-400 mb-6">Ключевые площадки для проведения переговоров о совместных курсах, лекциях и интеграции в акселерационные программы.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://sberbank-500.ru/" target="_blank" class="block p-4 bg-black/20 rounded-lg text-center competitor-link border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="font-semibold">Sberbank 500 Startups</p>
+                </a>
+                <a href="https://www.2080.ventures/" target="_blank" class="block p-4 bg-black/20 rounded-lg text-center competitor-link border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="font-semibold">2080.ventures</p>
+                </a>
+                <a href="https://hop.agency/" target="_blank" class="block p-4 bg-black/20 rounded-lg text-center competitor-link border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="font-semibold">Hop.Agency</p>
+                </a>
+                <a href="https://sk.ru/" target="_blank" class="block p-4 bg-black/20 rounded-lg text-center competitor-link border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="font-semibold">Акселератор "Сколково"</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Конкурентный анализ -->
+        <div class="mt-12 card">
+            <div class="flex items-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.373 3.373 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+                <h2 class="text-2xl font-bold text-white">Конкурентный анализ</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Направление: Обучение -->
+                <div>
+                    <h3 class="text-lg font-semibold text-blue-300 mb-3">1. Корпоративное обучение</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://r77.ai/ai_implementing" target="_blank" class="competitor-link">R77.ai</a></li>
+                        <li><a href="https://fokina.ai/consulting" target="_blank" class="competitor-link">Fokina.AI</a></li>
+                        <li><a href="https://genai-lab.ru/consalting" target="_blank" class="competitor-link">GenAI Lab</a></li>
+                        <li><a href="https://neuro-core.ru/services/consulting" target="_blank" class="competitor-link">NeuroCore</a></li>
+                        <li><a href="https://mts.ai/ru/consulting/" target="_blank" class="competitor-link">MTS AI</a></li>
+                        <li><a href="https://aiwagroup.ru/tech-rpa-ai-consulting" target="_blank" class="competitor-link">AIWA Group</a></li>
+                        <li><a href="https://scrumtrek.ru/product/ai-company/" target="_blank" class="competitor-link">ScrumTrek</a></li>
+                        <li><a href="https://agilelab.org/foundations-of-ai" target="_blank" class="competitor-link">AgileLAB</a></li>
+                    </ul>
+                </div>
+                <!-- Направление: Продукты -->
+                <div>
+                    <h3 class="text-lg font-semibold text-blue-300 mb-3">2. Продукты "под ключ"</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://letsscale.ru" target="_blank" class="competitor-link">Let's Scale</a></li>
+                        <li><a href="https://cyfer.ru" target="_blank" class="competitor-link">CYFER</a></li>
+                        <li><a href="https://ex-ai.ru" target="_blank" class="competitor-link">EXAI</a></li>
+                        <li><a href="https://botseller.ai" target="_blank" class="competitor-link">Botseller AI</a></li>
+                    </ul>
+                </div>
+                <!-- Направление: Платформа -->
+                <div>
+                    <h3 class="text-lg font-semibold text-blue-300 mb-3">3. SaaS-платформа</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="https://elma365.com/ru/products/" target="_blank" class="competitor-link">ELMA365</a></li>
+                        <li><a href="https://www.nodul.ru/docs/tos" target="_blank" class="competitor-link">Nodul</a></li>
+                        <li><a href="https://www.comindware.ru" target="_blank" class="competitor-link">Comindware</a></li>
+                        <li><a href="https://zapier.com" target="_blank" class="competitor-link">Zapier / Make (глобальные)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Стратегические направления -->
+        <div class="mt-12 card">
+             <div class="flex items-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <h2 class="text-2xl font-bold text-white">Стратегические направления развития</h2>
+             </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="text-6xl mb-2 font-extrabold text-blue-400">1</p>
+                    <p class="font-semibold text-white">Корпоративное обучение</p>
+                </div>
+                 <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="text-6xl mb-2 font-extrabold text-blue-400">2</p>
+                    <p class="font-semibold text-white">Продукты "под ключ" (для партнера)</p>
+                </div>
+                 <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="text-6xl mb-2 font-extrabold text-blue-400">3</p>
+                    <p class="font-semibold text-white">SaaS-платформа EMD Cloud</p>
+                </div>
+                 <div class="p-4 bg-black/20 rounded-lg border border-transparent hover:border-gray-600 transition-colors">
+                    <p class="text-6xl mb-2 font-extrabold text-blue-400">4</p>
+                    <p class="font-semibold text-white">B2C курсы и воркшопы</p>
+                </div>
+             </div>
+        </div>
+
+        <!-- Шуточный блок -->
+        <div class="mt-12 card text-center">
+            <h2 class="text-2xl font-semibold text-white mb-4">Наш главный конкурент: <a href="https://r77.ai/cases/tpost/g9z745d871-analiz-povedeniya-svinok-dlya-viyavleniy" target="_blank" class="text-blue-400 competitor-link">R77.ai</a></h2>
+            <p class="text-gray-400 mb-6">Их флагманский продукт, задающий тренды на рынке:</p>
+            <div class="max-w-md mx-auto">
+                <img src="https://static.tildacdn.com/tild6134-3462-4466-a534-396665643732/12.png" alt="Продукт R77.ai" class="rounded-lg w-full shadow-lg shadow-black/30">
+                <p class="mt-4 text-sm font-semibold">Анализ поведения свинок для выявления идеального момента для их оплодотворения</p>
+                <p class="text-xs text-gray-500 mt-1">Клиент: Русагро Тех</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
